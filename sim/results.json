@@ -1,0 +1,268 @@
+{
+  "purity_model_pct": {
+    "inner_na": [
+      0.0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.65,
+      0.8,
+      0.9
+    ],
+    "uniform_0.95": [
+      78.74043091037728,
+      78.78805873927377,
+      79.10654627940606,
+      79.90266667759029,
+      81.27488137540716,
+      83.21439625340616,
+      86.99115740867819,
+      91.46806626157637,
+      94.72091981463353
+    ],
+    "uniform_0.75": [
+      59.277245810694446,
+      59.37762970042176,
+      60.03553443498511,
+      61.61667031900317,
+      64.22167740826724,
+      67.74186128732438,
+      74.27333531999804
+    ],
+    "gauss_0.95": [
+      73.42800623535565,
+      73.51760436934384,
+      74.10114212342137,
+      75.48679327766915,
+      77.72039414272226,
+      80.6444239357781,
+      85.78453766513121,
+      91.16631461326375,
+      94.68819237140806
+    ],
+    "gauss_0.75": [
+      54.369241351706954,
+      54.54274803454816,
+      55.63461299269139,
+      58.087523210787396,
+      61.808779344834754,
+      66.4146332448783,
+      74.05036762904408
+    ],
+    "lg_0.95": [
+      79.22360189604466,
+      79.2328467107553,
+      79.36196585961217,
+      79.8550064813282,
+      80.95166372166673,
+      82.75682399013019,
+      86.62467746122564,
+      91.34389541967042,
+      94.7054486049593
+    ],
+    "lg_0.75": [
+      59.8703615249392,
+      59.89511594899022,
+      60.2287707536363,
+      61.4102312583188,
+      63.800045517913055,
+      67.36239525578243,
+      74.17824154080074
+    ],
+    "bessel_gauss_0.95": [
+      76.77502640204146,
+      76.78809416598224,
+      76.96892131044794,
+      77.63987532912412,
+      79.07750133502509,
+      81.34399686430575,
+      85.93120831926093,
+      91.1648111111681,
+      94.68565463681793
+    ],
+    "bessel_gauss_0.75": [
+      57.5714488742574,
+      57.60527232010137,
+      58.04835706996058,
+      59.55853268908819,
+      62.47233576684231,
+      66.60596836052929,
+      74.04592288298076
+    ],
+    "paper_0.95": [
+      73.4,
+      73.5,
+      74.1,
+      75.6,
+      77.7,
+      80.6,
+      85.7,
+      91.2,
+      94.7
+    ],
+    "paper_0.75": [
+      54.3,
+      54.6,
+      55.7,
+      58.1,
+      61.8,
+      66.4,
+      74.1
+    ],
+    "note": "pupil amplitude models with beta = 1; paper eqs. (12)-(13) state a Gaussian pupil, beta = 1"
+  },
+  "focal_plane": {
+    "air_radial_annulus_Ez2_FWHM_nm": 309.67690428974157,
+    "air_radial_annulus_totalE2_FWHM_nm": 326.0749974951292,
+    "air_Er2_peak_over_Ez2_peak": 0.055733563407757196,
+    "air_Er2_peak_radius_nm": 253.6,
+    "linear_annulus_FWHM_x_nm": 673.8009526999613,
+    "linear_annulus_FWHM_y_nm": 278.0954511267055,
+    "linear_full_FWHM_x_nm": 584.3500142291497,
+    "linear_full_FWHM_y_nm": 402.10433587298166,
+    "sapphire_transmitted_totalE2_peak_radius_nm": 164.79999999999998,
+    "sapphire_transmitted_totalE2_peak_over_axis": 1.1000747633073666,
+    "sapphire_transmitted_Er2_peak_over_Ez2_axis": 0.8860168161795202
+  },
+  "axial": {
+    "air_Ez2_FWHM_um": 5.742277301342105,
+    "sapphire_one_sided_half_depth_um": 11.479111586158742,
+    "incidence_deg": [
+      64.15806723683288,
+      71.80512766123321
+    ],
+    "refracted_deg": [
+      30.754703633031344,
+      32.66816874807563
+    ],
+    "brewster_deg": 60.39554925399509,
+    "Tp_range": [
+      0.9558809397600687,
+      0.9967869271257099
+    ],
+    "tan_ratio_air": [
+      2.064741604835056,
+      3.042434922296654
+    ],
+    "tan_ratio_sapphire": [
+      0.5950486380310952,
+      0.6412043358547197
+    ]
+  },
+  "power_norm": {
+    "Ez2_per_W_parseval_exact": 782283874564078.4,
+    "Ez2_per_W_finite_rmax_lambda": {
+      "20": 866471605104895.8,
+      "40": 823507347760934.6,
+      "80": 802550029968698.9
+    },
+    "transmitted_over_incident_axial_field": 0.28161056485809616,
+    "main_lobe_radius_nm": 333.3333333333333,
+    "main_lobe_power_fraction": 0.0436255704746691,
+    "peaks": [
+      {
+        "U_nJ": 100.0,
+        "P_peak_MW": 0.9394372786996513,
+        "Ez_air_V_per_m": 27109161445.73818,
+        "I_equiv_air_W_cm2": 97537496669427.95,
+        "Ez_inside_sapphire_V_per_m": 7634226267.563651
+      },
+      {
+        "U_nJ": 119.99999999999999,
+        "P_peak_MW": 1.1273247344395814,
+        "Ez_air_V_per_m": 29696598477.76032,
+        "I_equiv_air_W_cm2": 117044996003313.52,
+        "Ez_inside_sapphire_V_per_m": 8362875871.686162
+      },
+      {
+        "U_nJ": 160.0,
+        "P_peak_MW": 1.5030996459194421,
+        "Ez_air_V_per_m": 34290678250.302303,
+        "I_equiv_air_W_cm2": 156059994671084.7,
+        "Ez_inside_sapphire_V_per_m": 9656617271.434864
+      },
+      {
+        "U_nJ": 210.0,
+        "P_peak_MW": 1.9728182852692677,
+        "Ez_air_V_per_m": 39284907178.34654,
+        "I_equiv_air_W_cm2": 204828743005798.62,
+        "Ez_inside_sapphire_V_per_m": 11063044900.892046
+      },
+      {
+        "U_nJ": 260.0,
+        "P_peak_MW": 2.442536924619093,
+        "Ez_air_V_per_m": 43712209383.155785,
+        "I_equiv_air_W_cm2": 253597491340512.66,
+        "Ez_inside_sapphire_V_per_m": 12309819975.58587
+      }
+    ],
+    "note": "ideal lossless objective, uniform annular pupil, pulse energy taken as energy at focus; 'I_equiv' = c eps0 |Ez|^2 / 2 characterises the field amplitude (axial Poynting flux is zero on axis)"
+  },
+  "strong_field": {
+    "rows": [
+      {
+        "U_nJ": 100.0,
+        "quiver_air_nm": 0.8600353719721855,
+        "Up_air_eV": 5.828709436959866,
+        "a0_sq_air": 4.562599932546725e-05,
+        "E_over_Schwinger": 2.0486253313405456e-08,
+        "keldysh_solid_inside_Eg9_mr0.4": 1.3953594820880328,
+        "photons_per_pulse": 402729325650.1768
+      },
+      {
+        "U_nJ": 119.99999999999999,
+        "quiver_air_nm": 0.9421215469630245,
+        "Up_air_eV": 6.9944513243518385,
+        "a0_sq_air": 5.475119919056069e-05,
+        "E_over_Schwinger": 2.244156611703424e-08,
+        "keldysh_solid_inside_Eg9_mr0.4": 1.2737831069472358,
+        "photons_per_pulse": 483275190780.2121
+      },
+      {
+        "U_nJ": 160.0,
+        "quiver_air_nm": 1.0878682574968979,
+        "Up_air_eV": 9.325935099135787,
+        "a0_sq_air": 7.300159892074762e-05,
+        "E_over_Schwinger": 2.5913288477413006e-08,
+        "keldysh_solid_inside_Eg9_mr0.4": 1.1031285295277766,
+        "photons_per_pulse": 644366921040.2828
+      },
+      {
+        "U_nJ": 210.0,
+        "quiver_air_nm": 1.2463096590298113,
+        "Up_air_eV": 12.240289817615714,
+        "a0_sq_air": 9.58145985834812e-05,
+        "E_over_Schwinger": 2.9687401488243014e-08,
+        "keldysh_solid_inside_Eg9_mr0.4": 0.9628895214907364,
+        "photons_per_pulse": 845731583865.3712
+      },
+      {
+        "U_nJ": 260.0,
+        "quiver_air_nm": 1.3867653682987156,
+        "Up_air_eV": 15.15464453609565,
+        "a0_sq_air": 0.00011862759824621483,
+        "E_over_Schwinger": 3.3033090901922e-08,
+        "keldysh_solid_inside_Eg9_mr0.4": 0.8653652150866228,
+        "photons_per_pulse": 1047096246690.4596
+      }
+    ],
+    "E_schwinger_V_per_m": 1.323285474948166e+18,
+    "keldysh_convention": "gamma = omega sqrt(m_r E_g) / (e E), Keldysh 1965 two-band solid model"
+  },
+  "threshold_test": {
+    "gaussian_two_point_Eth_nJ": 97.58798809426062,
+    "gaussian_two_point_FWHM_nm": 53.281628692844265,
+    "gaussian_FWHM_range_if_diameters_off_by_50pct_nm": [
+      20.366124313897863,
+      81.7468707097475
+    ],
+    "optical_threshold_rel_to_peak_at_100nJ": 0.9993386400284702,
+    "optical_threshold_energy_nJ": 99.93386400284702,
+    "optical_predicted_D_160nJ_nm": 258.88,
+    "optical_predicted_D_260nJ_nm": 357.48,
+    "axial_depth_example_um": 0.37,
+    "inside_total_field_note": "transmitted |E|^2 peaks off axis; a fixed local threshold on it would start as a ring"
+  }
+}
