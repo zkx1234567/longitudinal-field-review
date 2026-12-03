@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纵向场论文谱系</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=Special+Elite&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference map for a researcher tracing where one paper's ideas come from
+   IDEA a metro map: each research thread is a coloured line, papers are stations, Li 2022 is the interchange
+   PICTURE vertical metro map, newest at top and roots at the bottom; picking a station lights its whole chain
+   COLOUR white (night #0e1116), black ink, line colours red blue amber green magenta teal grey
+   TYPE Figtree 800 + Figtree, system CJK fallback
+   LAYOUT laptop: finding band, then map left + sticky station panel right; phone: map scrolls sideways, panel becomes a bottom sheet */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#11161d,#e8ecf1);--mute:light-dark(#566170,#9ba5b2);--rule:light-dark(#e2e6eb,#252c36);--card:light-dark(#f4f6f8,#151b23);--hi:light-dark(#fff4cc,#3a3115)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Figtree,"PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1320px;margin:0 auto}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.08;letter-spacing:-.02em;font-weight:800;margin:0 0 14px;text-wrap:balance;max-width:20em}
+.lede{font-size:17px;max-width:62em;margin:0 0 22px}
+.lede b{font-weight:800}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:0;border-top:3px solid var(--ink)}
+.figs div{padding:12px 14px 4px 0;border-right:1px solid var(--rule);margin-right:14px}
+.figs div:last-child{border-right:0}
+.figs b{display:block;font-size:clamp(28px,3vw,38px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.figs span{font-size:14px;color:var(--mute)}
+.tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:22px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 12px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);font:600 14px Figtree,sans-serif;cursor:pointer}
+.chip svg{width:34px;height:10px;flex:none}
+.chip[aria-pressed=false]{opacity:.38}
+.chip:focus-visible,.st:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #0a5cff;outline-offset:2px}
+#q{min-height:40px;font:16px Figtree,sans-serif;padding:6px 14px;border:1.5px solid var(--rule);border-radius:999px;background:var(--bg);color:var(--ink);width:min(17em,100%)}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+#board{position:relative;width:max-content;min-width:100%;background:#a8794a url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");box-shadow:inset 0 0 0 10px #6b4a2b,inset 0 0 40px rgba(0,0,0,.35)}
+:root[data-theme=dark] #board{background-color:#6e4f31}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #board{background-color:#6e4f31}}
+#board[hidden]{display:none}
+#bin{position:relative;width:1200px;height:1400px}
+#yarn{position:absolute;left:0;top:0;pointer-events:none}
+.pc,.card0{all:unset;box-sizing:border-box;position:absolute;cursor:pointer;background:#fbf7ec;color:#1d1a16;box-shadow:2px 4px 8px rgba(0,0,0,.35);font-family:Figtree,"PingFang SC","Microsoft YaHei",sans-serif}
+.pc{width:168px;min-height:78px;padding:14px 10px 8px;border-top:6px solid var(--lc)}
+.pc.self{background:#fffbe0;outline:2px dashed #151515;outline-offset:-6px}
+.pc:hover,.card0:hover{box-shadow:3px 7px 14px rgba(0,0,0,.45);z-index:3}
+.pc:focus-visible,.card0:focus-visible{outline:3px solid #0a5cff;outline-offset:3px;z-index:3}
+.pc.me,.card0.me{box-shadow:0 0 0 4px #ffd84d,3px 7px 14px rgba(0,0,0,.45);z-index:4}
+.faded{opacity:.42;filter:saturate(.4)}
+.pin{position:absolute;left:50%;top:-7px;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff8 0 18%,var(--pc) 22% 100%);box-shadow:1px 3px 3px rgba(0,0,0,.45)}
+.yr{display:block;font:15px "Special Elite","Courier New",monospace;color:#6b5f4f}
+.nm{display:block;font-weight:800;font-size:14px;line-height:1.25}
+.dr{display:block;font-size:13px;color:#4a443b;line-height:1.3;margin-top:2px}
+.ag{position:absolute;right:-8px;top:-2px;font-size:12px;font-weight:800;color:#b3121d;border:2px solid #b3121d;padding:0 5px;transform:rotate(-6deg);background:#fbf7ecdd}
+.card0{width:300px;padding:16px 16px 14px;background:#fff;z-index:2}
+.photo{display:flex;flex-direction:column;justify-content:center;align-items:center;height:132px;background:radial-gradient(circle at 50% 50%,#2b2b2b 0 6%,#111 7% 30%,#1d1d1d 31%);color:#fff}
+.photo b{font:72px/1 "Special Elite","Courier New",monospace}
+.photo small{font-size:13px;color:#ddd}
+.cap{display:block;font:28px/1.2 "Ma Shan Zheng","KaiTi",cursive;margin-top:8px;text-align:center}
+.cap2{display:block;font-size:13px;text-align:center;color:#555}
+.stamp{position:absolute;right:-14px;top:112px;transform:rotate(-14deg);font-weight:800;font-size:18px;color:#c8102e;border:3px solid #c8102e;padding:2px 10px;background:#ffffffcc;letter-spacing:.1em}
+.lab{position:absolute;font:26px/1 "Ma Shan Zheng","KaiTi",cursive;background:#fff3a8;color:#1d1a16;padding:8px 14px 6px;border-left:8px solid var(--lc);box-shadow:2px 3px 6px rgba(0,0,0,.3);transform:rotate(-2deg)}
+.sticky{position:absolute;width:330px;background:#fff3a8;color:#1d1a16;padding:16px 18px;box-shadow:3px 6px 12px rgba(0,0,0,.35);font:14px/1.45 Figtree,"PingFang SC",sans-serif}
+.sticky h4{font:28px/1.1 "Ma Shan Zheng","KaiTi",cursive;margin:0 0 6px;color:#b3121d}
+.sticky p{margin:4px 0}
+.sticky ol{margin:6px 0;padding-left:1.3em}
+.sticky li{margin:4px 0}
+.sticky s{color:#b3121d}
+.sig{font:20px "Ma Shan Zheng","KaiTi",cursive;text-align:right}
+.tagp{position:absolute;transform:translate(-50%,-50%) rotate(-3deg);background:#fff;color:#1d1a16;font-size:13px;font-weight:600;padding:2px 8px;border:1px solid #c9bfa8;box-shadow:1px 2px 3px rgba(0,0,0,.3);white-space:nowrap;z-index:5;pointer-events:none}
+.tabs{display:flex;gap:0;margin-bottom:-1px}
+.tabs button{font:800 16px Figtree,"PingFang SC","Microsoft YaHei",sans-serif;min-height:44px;padding:8px 18px;border:1px solid var(--rule);border-bottom:0;background:var(--card);color:var(--mute);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:inset 0 4px 0 #e6261f}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;padding:12px 0 4px;font-size:14px;font-weight:600}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:22px;height:8px;border-radius:4px}
+.mapwrap{overflow-x:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+#map{display:block}
+#map text{paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.st{cursor:pointer;outline:none}
+.dim{opacity:.13}
+.note{font-size:14px;color:var(--mute);margin:8px 0 0}
+#panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;border-top:6px solid var(--lc,#e6261f);background:var(--card);padding:18px 20px 22px}
+#panel h2{font-size:20px;line-height:1.3;margin:6px 0 8px;font-weight:800}
+.meta{font-size:14px;color:var(--mute);margin:0 0 12px}
+.tag{display:inline-block;font-size:13px;font-weight:600;padding:1px 9px;border-radius:999px;color:#fff;margin-right:6px}
+.by{display:inline-block;font-size:13px;padding:0 8px;border:1px solid var(--rule);border-radius:999px;color:var(--mute)}
+dl{margin:0}
+dt{font-weight:800;font-size:14px;margin-top:12px}
+dd{margin:2px 0 0;font-size:15px}
+.rel{list-style:none;padding:0;margin:4px 0 0}
+.rel li{margin:4px 0}
+.rel button{all:unset;cursor:pointer;display:flex;gap:8px;align-items:baseline;font-size:14.5px;padding:3px 0;width:100%}
+.rel button:hover b{text-decoration:underline}
+.rel i{font-style:normal;font-size:13px;color:var(--mute);flex:none;width:4.6em}
+.x{display:none}
+.lanes{display:grid;gap:34px}
+.lane h3{font-size:24px;margin:0;font-weight:800;line-height:1.2;display:flex;gap:12px;align-items:center}
+.lane h3 span{width:30px;height:8px;border-radius:4px;flex:none}
+.lane>p{margin:4px 0 14px;color:var(--mute)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);padding:14px 16px 16px;border-left:4px solid var(--lc)}
+.card h4{margin:0 0 2px;font-size:17px;font-weight:800}
+.card .meta{margin-bottom:6px}
+.card dt{margin-top:8px}
+.card dd{font-size:14.5px}
+.loc{margin-top:10px;font:600 14px Figtree,sans-serif;border:1.5px solid var(--rule);background:var(--bg);color:var(--ink);border-radius:999px;padding:6px 14px;min-height:40px;cursor:pointer}
+.collab{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px;font-size:15px}
+.collab h3{margin:0 0 6px;font-size:18px}
+.collab ul{margin:0;padding-left:1.2em}
+footer{font-size:14px;color:var(--mute)}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}#panel{position:fixed;left:0;right:0;bottom:0;top:auto;max-height:62vh;z-index:5;box-shadow:0 -8px 24px rgba(0,0,0,.18);transform:translateY(105%);transition:transform .25s}#panel.open{transform:none}.x{display:block;position:absolute;right:10px;top:8px;min-width:44px;min-height:44px;font:800 22px Figtree,sans-serif;background:none;border:0;color:var(--ink);cursor:pointer}}
+@media(prefers-reduced-motion:reduce){#panel{transition:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<h1>纵向场 10 nm 加工站在两条光学线路的交汇处，而解释它的机制来自另外四条线</h1>
+<p class="lede">中心论文 Li, Allegre &amp; Li（<i>Light Sci. Appl.</i> 2022）继承了<b>矢量聚焦</b>与<b>偏振加工</b>两条线：纵向场怎么产生、能否烧蚀，前人已有答案。真正没解决的是“为什么是 10 nm”。<b>阈值效应、等离子体局域化、库仑爆炸、受限微爆</b>四条线各给出一种候选解释，也各自留下了与原文数据对不上的地方。点击任一站点，可以点亮它向上、向下的整条传承链。</p>
+<div class="figs" id="figs"></div>
+<div class="tools" id="tools"><input id="q" type="search" placeholder="搜索作者、标题、关键词" aria-label="搜索论文"></div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap main">
+<div>
+<div class="tabs" role="tablist"><button role="tab" data-v="board" aria-selected="true">调查板</button><button role="tab" data-v="metro" aria-selected="false">地铁时间线</button></div>
+<div class="leg" id="leg"></div><div class="mapwrap" id="mw"><div id="board"><div id="bin"></div></div><svg id="map" role="img" aria-label="论文谱系图"></svg></div>
+<p class="note" id="note"></p>
+</div>
+<aside id="panel" aria-live="polite"></aside>
+</div></section>
+
+<section class="band" style="background:var(--card)"><div class="wrap">
+<h2 style="font-size:clamp(26px,3vw,36px);margin:0 0 6px;line-height:1.15">七条研究线，逐站阅读</h2>
+<p class="note" style="margin:0 0 26px;font-size:15px">每篇论文列出创新点、研究方向、局限性，以及它与中心论文的关系。</p>
+<div class="lanes" id="lanes"></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2 style="font-size:28px;margin:0 0 14px">Claude 与 Antigravity 的分工</h2>
+<div class="collab" id="collab"></div>
+<footer style="margin-top:28px">配套机理综述与仿真代码见 <a href="https://github.com/zkx1234567/longitudinal-field-review">github.com/zkx1234567/longitudinal-field-review</a>。所有 DOI 均已通过 Crossref 核对；Chen 2026 的内容仅依据摘要。</footer>
+</div></section>
+
+<script>
+{
+const D = /*DATA*/;
+const LC = {optics:"#0a5cff",process:"#e6261f",excite:"#f0a500",absorb:"#c2378f",remove:"#00a05a",deep:"#0097a7",basis:"#7a8391"};
+const ORDER = ["excite","optics","process","basis","absorb","remove","deep"];
+const TY = {
+  theory:{n:"理论基础",w:1.6,d:"",o:.6},
+  method:{n:"方法继承",w:2.8,d:"",o:.85},
+  verify:{n:"实验验证",w:2.4,d:"1 5",o:.9},
+  follow:{n:"后续发展",w:2.6,d:"10 5",o:.9},
+  alt:{n:"竞争/对照",w:2.2,d:"6 4",o:.9,ink:1},
+  critique:{n:"批判检验",w:3,d:"12 4 2 4",o:.95,ink:1}
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const N = {}; D.nodes.forEach(n => N[n.id] = n);
+const laneOf = {}; D.lanes.forEach(l => laneOf[l.id] = l);
+const LABEL = {li2020_ofib:"O-FIB 2020", review2026:"本综述 2026", li2022:"Li 2022"};
+const lab = n => LABEL[n.id] || (n.short.split(/[ &,（(]/)[0] + " " + n.year);
+const inE = {}, outE = {};
+D.edges.forEach(e => { (outE[e.from] ||= []).push(e); (inE[e.to] ||= []).push(e); });
+const on = new Set(Object.keys(TY));
+let sel = "li2022", q = "";
+
+/* rows: newest year first; one slot per paper sharing a lane and year */
+const years = [...new Set(D.nodes.map(n => n.year))].sort((a, b) => b - a);
+const slot = {}; let rows = 0; const yrRow = [];
+years.forEach(y => {
+  let k = 1;
+  ORDER.forEach(l => {
+    const g = D.nodes.filter(n => n.year === y && n.lane === l);
+    g.forEach((n, i) => slot[n.id] = rows + i);
+    k = Math.max(k, g.length);
+  });
+  yrRow.push([y, rows]); rows += k;
+});
+
+function walk(id, map, key) {
+  const seen = new Set(), st = [id];
+  while (st.length) { const c = st.pop(); (map[c] || []).forEach(e => { if (!on.has(e.type)) return; const o = e[key]; if (!seen.has(o)) { seen.add(o); st.push(o); } }); }
+  return seen;
+}
+const match = n => !q || (n.authors + n.title + n.short + n.innovation + n.direction + n.limitation + n.role).toLowerCase().includes(q);
+
+const svg = document.getElementById("map"), mw = document.getElementById("mw");
+let view = location.hash === "#metro" ? "metro" : "board";
+const NOTE = {
+  board: "软木板上每个区域是一条研究线，中央是 Li 2022。毛线颜色表示关系类型：红色是竞争或对照解释，黑色是批判检验，蓝色方法继承，米色理论基础，绿色实验验证，黄色后续发展。卡片角上标“Antigravity 补充”的是审稿时补进来的论文；右下角便签整理了 10 nm 的四种候选解释。点任一卡片查看详情和箭头方向。",
+  metro: "纵轴为发表年份，越往下越早。每列是一条研究线；实心小点表示 Antigravity 补充的论文。线条颜色随出发站所在的研究线，黑色虚线为竞争/对照与批判检验。"
+};
+/* hop distance from the centre paper, ignoring direction */
+const hop = {li2022: 0};
+{ const adj = {}; D.edges.forEach(e => { (adj[e.from] ||= []).push(e.to); (adj[e.to] ||= []).push(e.from); });
+  const qq = ["li2022"]; while (qq.length) { const c = qq.shift(); (adj[c] || []).forEach(o => { if (!(o in hop)) { hop[o] = hop[c] + 1; qq.push(o); } }); } }
+const maxHop = Math.max(...Object.values(hop));
+function state() {
+  const anc = walk(sel, inE, "from"), dsc = walk(sel, outE, "to");
+  const chain = new Set([sel, ...anc, ...dsc]);
+  const nDirect = D.edges.filter(e => on.has(e.type) && (e.from === sel || e.to === sel)).length;
+  return {anc, dsc, chain, nDirect};
+}
+const MARK = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="context-stroke"/></marker></defs>`;
+function station(n, x, y, st, labelSvg) {
+  const c = LC[n.lane], big = n.center, me = n.id === sel, r = big ? 11 : 7;
+  const op = (q ? match(n) : st.chain.has(n.id)) ? 1 : .2;
+  let s = `<g class="st" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.short)}" opacity="${op}"><title>${esc(n.short)}：${esc(n.title)}</title>`;
+  if (me) s += `<circle cx="${x}" cy="${y}" r="${r + 7}" fill="var(--hi)" stroke="${c}" stroke-width="1.5"/>`;
+  s += n.self ? `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/>`
+              : `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${big ? "var(--ink)" : c}" stroke-width="${big ? 4.5 : 3.5}"/>`;
+  if (big) s += `<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`;
+  if (n.by === "agy") s += `<circle cx="${x}" cy="${y}" r="2.8" fill="${c}"/>`;
+  return s + labelSvg + `</g>`;
+}
+const BW = 1200, BH = 1400;
+const REG = {excite:[0,0], optics:[1,0], process:[2,0], remove:[0,1], basis:[2,1], deep:[0,2], absorb:[1,2]};
+const CARD = {w:168, h:78};
+let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const BP = {}, ROT = {};
+ORDER.forEach(l => {
+  const [cx, cy] = REG[l], ns = D.nodes.filter(n => n.lane === l && !n.center).sort((a, b) => a.year - b.year);
+  ns.forEach((n, j) => {
+    const col = j % 2, row = Math.floor(j / 2);
+    const x = cx * 400 + 26 + col * 182 + (rnd() - .5) * 12, y = cy * 465 + 84 + row * 96 + (rnd() - .5) * 8;
+    BP[n.id] = [x, y]; ROT[n.id] = (rnd() - .5) * 5;
+  });
+});
+BP.li2022 = [600 - 150, 700 - 130]; ROT.li2022 = -1.2;
+const pin = id => { const [x, y] = BP[id]; return N[id].center ? [x + 150, y + 10] : [x + CARD.w / 2, y + 9]; };
+const YARN = {theory:"#efe6cf", method:"#2f6fe0", verify:"#1f9d55", follow:"#f2b705", alt:"#d4202a", critique:"#151515"};
+const board = document.getElementById("board"), bin = document.getElementById("bin");
+const NOTES = `<div class="sticky" style="left:${2 * 400 + 40}px;top:${2 * 465 + 70}px;transform:rotate(2deg)">
+<h4>悬案：为什么是 10 nm？</h4>
+<p>光学光斑约 310 nm，孔口却只有 10 nm，差了 30 倍。</p>
+<ol>
+<li><b>阈值效应</b>（Joglekar 2004）：固定阈值预测 160 nJ 孔径 259 nm，实测 45 nm <s>对不上</s></li>
+<li><b>等离子体局域化</b>（Bhardwaj 2006、Ardaneh 2022、O-FIB 2020）：最可疑，尚未计算</li>
+<li><b>库仑爆炸</b>（Stoian 2002）：原文的说法；铜上难成立，场强比较有误</li>
+<li><b>受限微爆</b>（Gamaly 2006、Rapp 2016）：可解释深孔，解释不了口径</li>
+</ol>
+<p class="sig">— 见本综述第 6–7 节</p></div>`;
+function cardHtml(n) {
+  const [x, y] = BP[n.id], c = LC[n.lane], me = n.id === sel;
+  if (n.center) return `<button class="card0${me ? " me" : ""}" data-id="li2022" style="left:${x}px;top:${y}px;transform:rotate(${ROT[n.id]}deg)">
+    <i class="pin" style="--pc:#d4202a"></i><span class="photo"><b>10 nm</b><small>λ/80 · 蓝宝石 · 空气 · 远场</small></span>
+    <span class="cap">Li, Allegre &amp; Li 2022</span><span class="cap2">Light Sci. Appl. 11, 339</span><span class="stamp">机理未证实</span></button>`;
+  return `<button class="pc${me ? " me" : ""}${n.self ? " self" : ""}" data-id="${esc(n.id)}" style="left:${x}px;top:${y}px;transform:rotate(${ROT[n.id]}deg);--lc:${c}">
+    <i class="pin" style="--pc:${c}"></i><span class="yr">${n.year}</span><span class="nm">${esc(n.short.replace(/（.*?）/g, "").replace(/ et al\./, " 等").replace(/\s*\b(19|20)\d\d\b/, ""))}</span><span class="dr">${esc(n.direction)}</span>${n.by === "agy" ? `<span class="ag">Antigravity 补充</span>` : ""}</button>`;
+}
+function drawBoard() {
+  const st = state();
+  const avail = mw.clientWidth, z = avail >= BW * .62 ? Math.min(1, avail / BW) : 1;
+  bin.style.zoom = z;
+  let y = `<svg id="yarn" width="${BW}" height="${BH}" viewBox="0 0 ${BW} ${BH}" aria-hidden="true">`, tags = "";
+  D.edges.forEach(e => {
+    if (!on.has(e.type)) return;
+    const [x1, y1] = pin(e.from), [x2, y2] = pin(e.to);
+    const lit = (st.anc.has(e.from) && (st.anc.has(e.to) || e.to === sel)) || ((e.from === sel || st.dsc.has(e.from)) && st.dsc.has(e.to));
+    const direct = e.from === sel || e.to === sel;
+    const dist = Math.hypot(x2 - x1, y2 - y1), qx = (x1 + x2) / 2, qy = (y1 + y2) / 2 + Math.min(90, dist * .16);
+    const w = e.type === "alt" || e.type === "critique" ? 3 : 2.2;
+    const op = direct ? .95 : lit ? .55 : .1;
+    y += `<path d="M${x1} ${y1}Q${qx} ${qy} ${x2} ${y2}" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="${w + 1.5}" transform="translate(1.5 3)" opacity="${op}"/>`;
+    y += `<path d="M${x1} ${y1}Q${qx} ${qy} ${x2} ${y2}" fill="none" stroke="${YARN[e.type]}" stroke-width="${direct ? w + .8 : w}" stroke-linecap="round" opacity="${op}"/>`;
+    if (direct && st.nDirect <= 8) {
+      const mx = .25 * x1 + .5 * qx + .25 * x2, my = .25 * y1 + .5 * qy + .25 * y2;
+      tags += `<span class="tagp" style="left:${mx}px;top:${my}px">${TY[e.type].n}：${esc(e.label)}</span>`;
+    }
+  });
+  y += `</svg>`;
+  const regs = ORDER.map(l => { const [cx, cy] = REG[l]; return `<span class="lab" style="left:${cx * 400 + 26}px;top:${cy * 465 + 26}px;--lc:${LC[l]}">${esc(laneOf[l].name)}</span>`; }).join("");
+  const cards = D.nodes.map(n => { const h = cardHtml(n); return (q && !match(n)) || (!q && !st.chain.has(n.id)) ? h.replace(/^<button class="/, '<button class="faded ') : h; }).join("");
+  bin.innerHTML = y + regs + NOTES + cards + tags;
+}
+bin.addEventListener("click", ev => { const b = ev.target.closest("[data-id]"); if (b) pick(b.dataset.id, true); });
+function draw() {
+  document.getElementById("note").textContent = NOTE[view];
+  document.querySelectorAll(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
+  const isB = view === "board"; board.hidden = !isB; svg.style.display = isB ? "none" : "block"; isB ? drawBoard() : drawMetro();
+}
+document.querySelector(".tabs").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-v]"); if (!b) return;
+  view = b.dataset.v; try { history.replaceState(null, "", "#" + view); } catch (_) {} draw();
+});
+addEventListener("hashchange", () => { view = location.hash === "#metro" ? "metro" : "board"; draw(); });
+function drawMetro() {
+  const W = Math.max(mw.clientWidth, 900), L = 62, T = 58, RH = 42;
+  const CW = (W - L - 10) / ORDER.length, H = T + rows * RH + 24;
+  svg.setAttribute("width", W); svg.setAttribute("height", H); svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const X = id => L + ORDER.indexOf(N[id].lane) * CW + 16, Y = id => T + slot[id] * RH + RH / 2;
+  const anc = walk(sel, inE, "from"), dsc = walk(sel, outE, "to");
+  const near = new Set([sel]); (inE[sel] || []).concat(outE[sel] || []).forEach(e => { if (on.has(e.type)) { near.add(e.from); near.add(e.to); } });
+  const chain = new Set([sel, ...anc, ...dsc]);
+  let s = `<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="context-stroke"/></marker></defs>`;
+  yrRow.forEach(([y, r], i) => {
+    const yy = T + r * RH;
+    s += `<line x1="0" x2="${W}" y1="${yy}" y2="${yy}" stroke="var(--rule)" stroke-width="1"/>`;
+    s += `<text x="8" y="${yy + RH / 2 + 5}" font-size="14" font-weight="800" fill="var(--mute)">${y}</text>`;
+  });
+  ORDER.forEach((l, i) => {
+    const x = L + i * CW + 16, ns = D.nodes.filter(n => n.lane === l).map(n => Y(n.id));
+    s += `<line x1="${x}" x2="${x}" y1="${Math.min(...ns)}" y2="${Math.max(...ns)}" stroke="${LC[l]}" stroke-width="9" stroke-linecap="round" opacity=".2"/>`;
+    s += `<rect x="${x - 10}" y="12" width="${Math.min(CW - 14, 138)}" height="28" rx="14" fill="${LC[l]}"/><text x="${x + 2}" y="31" font-size="14" font-weight="800" fill="#fff" style="stroke:none">${esc(laneOf[l].name)}</text>`;
+  });
+  let labels = "";
+  const nDirect = D.edges.filter(e => on.has(e.type) && (e.from === sel || e.to === sel)).length;
+  D.edges.forEach(e => {
+    if (!on.has(e.type)) return;
+    const t = TY[e.type], x1 = X(e.from), y1 = Y(e.from), x2 = X(e.to), y2 = Y(e.to);
+    const lit = (anc.has(e.from) && (anc.has(e.to) || e.to === sel)) || ((e.from === sel || dsc.has(e.from)) && dsc.has(e.to));
+    const direct = e.from === sel || e.to === sel;
+    const col = t.ink ? "var(--ink)" : LC[N[e.from].lane];
+    let d;
+    if (x1 === x2) { const b = 18 + Math.abs(y1 - y2) * .12; d = `M${x1 - 7} ${y1}C${x1 - b} ${y1} ${x2 - b} ${y2} ${x2 - 10} ${y2}`; }
+    else { const dy = Math.max(30, Math.abs(y1 - y2) * .55); d = `M${x1} ${y1 - 7}C${x1} ${y1 - dy} ${x2} ${y2 + dy} ${x2} ${y2 + 10}`; }
+    s += `<path d="${d}" fill="none" stroke="${col}" stroke-width="${direct ? t.w + 1 : t.w}" stroke-dasharray="${t.d}" stroke-linecap="round" opacity="${lit || direct ? t.o : .1}" marker-end="url(#ar)"/>`;
+    if (direct && nDirect <= 6) {
+      const mx = x1 === x2 ? x1 - 22 - Math.abs(y1 - y2) * .09 : (x1 + x2) / 2, my = (y1 + y2) / 2;
+      labels += `<text x="${mx}" y="${my + 4}" font-size="13" text-anchor="middle" fill="var(--ink)">${esc(e.label)}</text>`;
+    }
+  });
+  D.nodes.forEach(n => {
+    const x = X(n.id), y = Y(n.id), c = LC[n.lane], big = n.center, me = n.id === sel;
+    const op = (q ? match(n) : chain.has(n.id)) ? 1 : .2;
+    const r = big ? 11 : 7;
+    s += `<g class="st" data-id="${esc(n.id)}" tabindex="0" role="button" aria-label="${esc(n.short)}" opacity="${op}"><title>${esc(n.short)}：${esc(n.title)}</title>`;
+    if (me) s += `<circle cx="${x}" cy="${y}" r="${r + 7}" fill="var(--hi)" stroke="${c}" stroke-width="1.5"/>`;
+    s += n.self ? `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" rx="3" fill="var(--bg)" stroke="var(--ink)" stroke-width="3.5"/>`
+                : `<circle cx="${x}" cy="${y}" r="${r}" fill="var(--bg)" stroke="${big ? "var(--ink)" : c}" stroke-width="${big ? 4.5 : 3.5}"/>`;
+    if (big) s += `<circle cx="${x}" cy="${y}" r="5" fill="${c}"/>`;
+    if (n.by === "agy") s += `<circle cx="${x}" cy="${y}" r="2.8" fill="${c}"/>`;
+    s += `<text x="${x + r + 7}" y="${y + 5}" font-size="${big ? 15 : 13.5}" font-weight="${big || me ? 800 : 600}" fill="var(--ink)">${esc(lab(n))}</text></g>`;
+  });
+  svg.innerHTML = s + labels;
+}
+
+const panel = document.getElementById("panel");
+function relList(arr, key) {
+  if (!arr || !arr.length) return `<p class="meta" style="margin:4px 0 0">无</p>`;
+  return `<ul class="rel">` + arr.map(e => `<li><button data-go="${esc(e[key])}"><i>${TY[e.type].n}</i><span><b>${esc(N[e[key]].short)}</b> · ${esc(e.label)}</span></button></li>`).join("") + `</ul>`;
+}
+const byTxt = n => n.by === "agy" ? "Antigravity 补充" : n.revised ? "Claude 起草 · Antigravity 修订" : "Claude 起草";
+const link = n => n.doi ? `<a href="https://doi.org/${esc(n.doi)}">DOI ${esc(n.doi)}</a>` : n.url ? `<a href="${esc(n.url)}">${esc(n.url.replace(/^https?:\/\//, ""))}</a>` : "无 DOI";
+function fields(n) {
+  return `<dl><dt>创新点</dt><dd>${esc(n.innovation)}</dd><dt>研究方向</dt><dd>${esc(n.direction)}</dd><dt>局限性</dt><dd>${esc(n.limitation)}</dd><dt>${n.center ? "定位" : "与中心论文的关系"}</dt><dd>${esc(n.role)}</dd></dl>`;
+}
+function showPanel(open) {
+  const n = N[sel], c = LC[n.lane];
+  const a = walk(sel, inE, "from").size, d = walk(sel, outE, "to").size;
+  panel.style.setProperty("--lc", c);
+  panel.innerHTML = `<button class="x" aria-label="关闭">×</button>
+    <span class="tag" style="background:${c}">${esc(laneOf[n.lane].name)}</span><span class="by">${byTxt(n)}</span>
+    <h2>${esc(n.title)}</h2>
+    <p class="meta">${esc(n.authors)}<br>${esc(n.venue)} (${n.year}) · ${link(n)}</p>
+    ${fields(n)}
+    <dt>上游：它建立在这些工作之上</dt>${relList(inE[sel], "from")}
+    <dt>下游：继承、对照或检验它的工作</dt>${relList(outE[sel], "to")}
+    <p class="meta" style="margin-top:14px">${n.center ? "蛛网中心" : `与中心论文相距 ${hop[sel]} 步`}；图中点亮：向上追溯 ${a} 篇，向下延伸 ${d} 篇。</p>`;
+  if (open) panel.classList.add("open");
+}
+function pick(id, open) { sel = id; draw(); showPanel(open); }
+
+svg.addEventListener("click", ev => { const g = ev.target.closest(".st"); if (g) pick(g.dataset.id, true); });
+svg.addEventListener("keydown", ev => { const g = ev.target.closest(".st"); if (g && (ev.key === "Enter" || ev.key === " ")) { ev.preventDefault(); pick(g.dataset.id, true); } });
+panel.addEventListener("click", ev => {
+  if (ev.target.closest(".x")) { panel.classList.remove("open"); return; }
+  const b = ev.target.closest("[data-go]"); if (b) { pick(b.dataset.go, true); panel.scrollTop = 0; }
+});
+
+const tools = document.getElementById("tools");
+tools.insertAdjacentHTML("afterbegin", Object.entries(TY).map(([k, t]) =>
+  `<button class="chip" aria-pressed="true" data-t="${k}"><svg viewBox="0 0 34 10"><line x1="2" y1="5" x2="32" y2="5" stroke="${YARN[k]}" stroke-width="${t.w + 1.6}" stroke-dasharray="${t.d}" stroke-linecap="round"/></svg>${t.n} ${D.edges.filter(e => e.type === k).length}</button>`).join(""));
+tools.addEventListener("click", ev => {
+  const b = ev.target.closest(".chip"); if (!b) return;
+  const k = b.dataset.t, v = !on.has(k); v ? on.add(k) : on.delete(k); b.setAttribute("aria-pressed", v); draw(); showPanel(false);
+});
+document.getElementById("q").addEventListener("input", ev => { q = ev.target.value.trim().toLowerCase(); draw(); });
+
+const alt = D.edges.filter(e => e.type === "alt").length;
+document.getElementById("figs").innerHTML = [
+  [D.nodes.length, "篇论文，1951–2026"], [D.edges.length, "条有向关系"], [D.lanes.length, "条研究线"],
+  [alt, "条竞争或对照解释指向原文"], [(inE.li2022 || []).length, "篇工作直接汇入中心论文"]
+].map(([b, t]) => `<div><b>${b}</b><span>${t}</span></div>`).join("");
+
+document.getElementById("lanes").innerHTML = ORDER.map(l => {
+  const ln = laneOf[l], ns = D.nodes.filter(n => n.lane === l).sort((a, b) => a.year - b.year);
+  return `<div class="lane" style="--lc:${LC[l]}"><h3><span style="background:${LC[l]}"></span>${esc(ln.name)}</h3><p>${esc(ln.desc)} · ${ns.length} 篇</p><div class="cards">` +
+    ns.map(n => `<article class="card"><h4>${esc(n.short)}</h4><p class="meta">${esc(n.title)}<br>${esc(n.venue)} · ${link(n)} · ${byTxt(n)}</p>${fields(n)}<button class="loc" data-loc="${esc(n.id)}">在图中定位</button></article>`).join("") + `</div></div>`;
+}).join("");
+document.getElementById("lanes").addEventListener("click", ev => {
+  const b = ev.target.closest("[data-loc]"); if (!b) return;
+  pick(b.dataset.loc, false); mw.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth"});
+  if (innerWidth <= 900) panel.classList.add("open");
+});
+
+const agyN = D.nodes.filter(n => n.by === "agy"), revN = D.nodes.filter(n => n.revised), agyE = D.edges.filter(e => e.by === "agy").length, revE = D.edges.filter(e => e.revised).length;
+document.getElementById("collab").innerHTML =
+  `<div><h3>Claude：起草</h3><ul><li>按原综述的参考文献和机理脉络，起草 ${D.nodes.length - agyN.length} 篇论文的创新点、方向、局限与关系</li><li>划分七条研究线，起草 ${D.edges.length - agyE} 条初始关系</li><li>用 Crossref 核对全部 ${D.nodes.filter(n => n.doi).length} 个 DOI；Chen 2026 的数字按摘要核实后改写</li></ul></div>` +
+  `<div><h3>Antigravity：审稿与补充</h3><ul><li>修订 ${revN.length} 篇的字段：${revN.map(n => esc(n.short)).join("、")}</li><li>补充 ${agyN.length} 篇：${agyN.map(n => esc(n.short)).join("、")}</li><li>修改 ${revE} 条、新增 ${agyE} 条关系；删去两条时间倒置或归属错误的连线</li></ul></div>` +
+  `<div><h3>仍需注意</h3><ul><li>关系由两个模型依据文献内容判断，不是引文数据库的引用关系</li><li>Chen 2026 只核实了摘要</li><li>Keldysh 1965、Anisimov 1974 无 DOI</li></ul></div>`;
+
+document.getElementById("leg").innerHTML = ORDER.map(l => `<span><i style="background:${LC[l]}"></i>${esc(laneOf[l].name)}</span>`).join("");
+const ro = new ResizeObserver(() => draw()); ro.observe(mw);
+draw(); showPanel(false);
+if (/[?&]shot\b/.test(location.search)) {
+  document.head.insertAdjacentHTML("beforeend", "<style>.faded{opacity:1!important;filter:none!important}</style>");
+  document.body.style.margin = "0"; document.body.prepend(board);
+  [...document.body.children].forEach(c => { if (c !== board && c.tagName !== "SCRIPT") c.style.display = "none"; });
+  board.hidden = false; bin.style.zoom = 1;
+}
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,980 @@
+{
+ "lanes": [
+  {
+   "id": "optics",
+   "name": "矢量聚焦光学",
+   "desc": "纵向场从哪里来：高 NA 矢量衍射与径向偏振"
+  },
+  {
+   "id": "process",
+   "name": "偏振调控加工",
+   "desc": "把偏振/结构光用于材料加工"
+  },
+  {
+   "id": "excite",
+   "name": "超快电子激发",
+   "desc": "光场如何把电子从价带拉出"
+  },
+  {
+   "id": "absorb",
+   "name": "吸收与等离子体",
+   "desc": "法向场的共振/真空加热与亚波长等离子体"
+  },
+  {
+   "id": "remove",
+   "name": "能量弛豫与去除",
+   "desc": "电子能量如何变成材料去除"
+  },
+  {
+   "id": "deep",
+   "name": "高深宽比纳米孔",
+   "desc": "长焦深光针与亚微米深孔"
+  },
+  {
+   "id": "basis",
+   "name": "数据与边界",
+   "desc": "材料常数、强场极限与领域综述"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "richards1959",
+   "lane": "optics",
+   "year": 1959,
+   "short": "Richards & Wolf 1959",
+   "authors": "B. Richards, E. Wolf",
+   "title": "Electromagnetic diffraction in optical systems. II. Structure of the image field in an aplanatic system",
+   "venue": "Proc. R. Soc. Lond. A 253, 358–379",
+   "doi": "10.1098/rspa.1959.0200",
+   "innovation": "首次给出满足麦克斯韦方程的高 NA 齐明系统焦场矢量积分，证明强聚焦时焦点存在不可忽略的纵向分量。",
+   "direction": "矢量衍射理论",
+   "limitation": "假设理想齐明透镜、德拜近似与均匀介质，不含界面、像差和材料响应。",
+   "role": "本文与原文焦场计算的数学基础；纵向场是斜入射横波的叠加而非纵波，正源于此框架。",
+   "by": "claude",
+   "revised": "agy"
+  },
+  {
+   "id": "torok1997",
+   "lane": "optics",
+   "year": 1997,
+   "short": "Török & Varga 1997",
+   "authors": "P. Török, P. Varga",
+   "title": "Electromagnetic diffraction of light focused through a stratified medium",
+   "venue": "Applied Optics 36, 2305–2312",
+   "doi": "10.1364/AO.36.002305",
+   "innovation": "把 Török 等 1995 年的单界面矢量衍射理论推广到多层分层介质，逐角谱分量施加多层菲涅耳透射/反射系数。",
+   "direction": "界面矢量聚焦",
+   "limitation": "线性、冷态介质；不包含激发后介电常数随时间变化的反馈。",
+   "role": "本综述用它（单层空气–蓝宝石界面特例）计算透射进蓝宝石后的场：轴上场仅为空气值的 0.28 倍，总场峰值移到 r≈165 nm 圆环——原文未做这一步。",
+   "by": "claude",
+   "revised": "agy"
+  },
+  {
+   "id": "youngworth2000",
+   "lane": "optics",
+   "year": 2000,
+   "short": "Youngworth & Brown 2000",
+   "authors": "K. S. Youngworth, T. G. Brown",
+   "title": "Focusing of high numerical aperture cylindrical-vector beams",
+   "venue": "Optics Express 7, 77–87",
+   "doi": "10.1364/OE.7.000077",
+   "innovation": "系统计算径向/角向偏振柱矢量光束的高 NA 焦场，给出径向偏振焦点由纵向分量主导的条件。",
+   "direction": "柱矢量光束聚焦",
+   "limitation": "纯理论；未讨论与材料的相互作用和功率归一化下的绝对场强。",
+   "role": "原文“高纯度纵向场”设计的直接理论来源。",
+   "by": "claude"
+  },
+  {
+   "id": "quabis2000",
+   "lane": "optics",
+   "year": 2000,
+   "short": "Quabis et al. 2000",
+   "authors": "S. Quabis, R. Dorn, M. Eberler, O. Glöckl, G. Leuchs",
+   "title": "Focusing light to a tighter spot",
+   "venue": "Optics Communications 179, 1–7",
+   "doi": "10.1016/S0030-4018(99)00729-4",
+   "innovation": "提出径向偏振加环形光瞳可使纵向分量光斑小于常规线偏振聚焦。",
+   "direction": "超衍射紧聚焦",
+   "limitation": "环形光瞳以牺牲旁瓣能量为代价换取主瓣变窄；以理论为主。",
+   "role": "原文“细环 + 径向偏振 → 小光斑”路线的思想起点；本综述算出主瓣只占 4.4% 功率，正是该代价的量化。",
+   "by": "claude"
+  },
+  {
+   "id": "dorn2003",
+   "lane": "optics",
+   "year": 2003,
+   "short": "Dorn et al. 2003",
+   "authors": "R. Dorn, S. Quabis, G. Leuchs",
+   "title": "Sharper focus for a radially polarized light beam",
+   "venue": "Phys. Rev. Lett. 91, 233901",
+   "doi": "10.1103/PhysRevLett.91.233901",
+   "innovation": "环形光瞳 + NA 0.9 聚焦径向偏振光，刀口法测得总电能量密度光斑面积约 0.16λ²（线偏振 0.26λ²），小光斑由轴上纵向分量主导。",
+   "direction": "紧聚焦实验验证",
+   "limitation": "测量的是焦点电能量密度分布，不涉及加工；刀口扫描对纵向/横向分量的响应差异需特殊处理。",
+   "role": "证明紧聚焦纵向光斑可被实验实现；原文的 λ/80 加工尺寸远小于这一光学光斑（~0.4λ），差距需材料机制解释。",
+   "by": "claude",
+   "revised": "agy"
+  },
+  {
+   "id": "wang2008",
+   "lane": "optics",
+   "year": 2008,
+   "short": "Wang et al. 2008",
+   "authors": "H. Wang, L. Shi, B. Luk'yanchuk, C. Sheppard, C. T. Chong",
+   "title": "Creation of a needle of longitudinally polarized light in vacuum using binary optics",
+   "venue": "Nature Photonics 2, 501–505",
+   "doi": "10.1038/nphoton.2008.127",
+   "innovation": "用二元相位板配合径向偏振光产生约 4λ 长、0.43λ 宽、纯度高的纵向偏振“光针”。",
+   "direction": "纵向光针设计",
+   "limitation": "数值设计为主，未在材料中验证；光针长度与界面透射后的有效深度不同。",
+   "role": "原文“长焦深纵向场 → 高深宽比孔”论点的光学前身；本综述指出光针长度本身不能预测孔深。",
+   "by": "claude",
+   "revised": "agy"
+  },
+  {
+   "id": "zhan2009",
+   "lane": "optics",
+   "year": 2009,
+   "short": "Zhan 2009",
+   "authors": "Q. Zhan",
+   "title": "Cylindrical vector beams: from mathematical concepts to applications",
+   "venue": "Advances in Optics and Photonics 1, 1–57",
+   "doi": "10.1364/AOP.1.000001",
+   "innovation": "柱矢量光束的系统综述：产生方法、聚焦特性及在显微、加工、捕获中的应用。",
+   "direction": "综述",
+   "limitation": "综述性质，加工部分以概念为主，未讨论 10 nm 尺度机理。",
+   "role": "原文产生径向偏振光（S 波片等）与入瞳整形的工具箱背景。",
+   "by": "claude"
+  },
+  {
+   "id": "niziev1999",
+   "lane": "process",
+   "year": 1999,
+   "short": "Niziev & Nesterov 1999",
+   "authors": "V. G. Niziev, A. V. Nesterov",
+   "title": "Influence of beam polarization on laser cutting efficiency",
+   "venue": "J. Phys. D: Appl. Phys. 32, 1455–1461",
+   "doi": "10.1088/0022-3727/32/13/304",
+   "innovation": "指出径向偏振使切口侧壁对光均呈 p 偏振、吸收更高，切割效率可显著提升。",
+   "direction": "偏振依赖吸收 / 宏观切割",
+   "limitation": "CO₂ 激光宏观切割，菲涅耳吸收模型，与纳米尺度非线性激发无直接对应。",
+   "role": "“径向偏振 = 处处 p 偏振”的加工先例；本综述同样指出细环各角谱对样品均为 p 偏振、透射率 95.6–99.7%。",
+   "by": "claude"
+  },
+  {
+   "id": "hnatovsky2011",
+   "lane": "process",
+   "year": 2011,
+   "short": "Hnatovsky et al. 2011",
+   "authors": "C. Hnatovsky, V. Shvedov, W. Krolikowski, A. Rode",
+   "title": "Revealing local field structure of focused ultrashort pulses",
+   "venue": "Phys. Rev. Lett. 106, 123901",
+   "doi": "10.1103/PhysRevLett.106.123901",
+   "innovation": "用飞秒烧蚀形貌直接“显影”焦点处各偏振分量的局域场结构，显示纵向场可以单独驱动烧蚀。",
+   "direction": "以烧蚀作场探针",
+   "limitation": "特征尺寸在数百纳米量级；烧蚀阈值与场分量的映射仍是唯象的。",
+   "role": "与原文最接近的前作：纵向场可加工的实验证据；但未达 10 nm，也未解释深孔。",
+   "by": "claude"
+  },
+  {
+   "id": "li2022",
+   "lane": "process",
+   "year": 2022,
+   "short": "Li, Allegre & Li 2022",
+   "center": true,
+   "authors": "Z. Li, O. Allegre, L. Li",
+   "title": "Realising high aspect ratio 10 nm feature size in laser materials processing in air at 800 nm wavelength in the far-field by creating a high purity longitudinal light field at focus",
+   "venue": "Light: Science & Applications 11, 339",
+   "doi": "10.1038/s41377-022-00962-x",
+   "innovation": "800 nm、100 fs、空气、远场：0.90–0.95 NA 细环（高斯入瞳 β=1）+ 径向偏振 + 0.95 NA 物镜，模型纵向场纯度 94.7%（全孔径仅 73.4%）；在蓝宝石上单脉冲加工出俯视孔口最小约 10 nm（λ/80）、截面深达 700 nm 以上的孔，铜上约 40 nm。",
+   "direction": "远场超分辨激光纳米加工",
+   "limitation": "机理（“抽电子 + 库仑爆炸”）缺直接证据；场强用束腰近似（偏高约 3.7 倍）并与库仑爆炸准静电阈值直接比较；只算空气焦场、未算晶内场；孔径随能量的变化不符合固定阈值模型；10 nm 来自俯视孔口，截面与能量沉积宽度不同。",
+   "role": "本网络的中心节点。",
+   "by": "claude",
+   "revised": "agy"
+  },
+  {
+   "id": "chen2026",
+   "lane": "process",
+   "year": 2026,
+   "short": "Chen et al. 2026",
+   "authors": "B. Chen, X. Li, Y. Lu, X. Chen, Y. Yuan, X. Li, L. Jiang",
+   "title": "Dynamic feature-size tuning in femtosecond-laser nanofabrication with phase-modulated radially polarized beams",
+   "venue": "PhotoniX 7, 71",
+   "doi": "10.1186/s43074-026-00281-z",
+   "url": "https://link.springer.com/article/10.1186/s43074-026-00281-z",
+   "innovation": "在径向偏振光入瞳加二元相位调制，把光场结构参数作为调节尺寸的主动维度：单脉冲特征尺寸约 50–250 nm 可控，优化相位与能量窗口下下限达 14 nm（λ/57）；纳米孔阵列/光栅可扩展到厘米级面积。",
+   "direction": "结构光调控加工尺寸",
+   "limitation": "本网络只核实了摘要：作者把极限尺寸归因于焦场重塑 + 隧穿电离主导的非线性响应 + 阈值选择；材料、深宽比和定量论证待读全文。大面积加工时尺寸回到百纳米级。",
+   "role": "引用原文的直接后续：沿“入瞳工程控制尺寸”方向延伸；且明确把小尺寸归因于阈值选择，与本综述对 Joglekar 式阈值效应的讨论直接相关。",
+   "by": "claude",
+   "revised": "agy"
+  },
+  {
+   "id": "keldysh1965",
+   "lane": "excite",
+   "year": 1965,
+   "short": "Keldysh 1965",
+   "authors": "L. V. Keldysh",
+   "title": "Ionization in the field of a strong electromagnetic wave",
+   "venue": "Sov. Phys. JETP 20, 1307–1314",
+   "doi": "",
+   "innovation": "统一多光子电离与隧穿电离，用 Keldysh 参数 γ 判别两者。",
+   "direction": "强场电离理论",
+   "limitation": "单电子、静态能带近似；对固体需用约化质量形式，且不含碰撞与雪崩。",
+   "role": "本综述用固体形式 γ_s 算得 100–260 nJ 时 γ≈1.4–0.87，处于多光子–隧穿过渡区。",
+   "by": "claude"
+  },
+  {
+   "id": "stuart1996",
+   "lane": "excite",
+   "year": 1996,
+   "short": "Stuart et al. 1996",
+   "authors": "B. C. Stuart, M. D. Feit, S. Herman, A. M. Rubenchik, B. W. Shore, M. D. Perry",
+   "title": "Nanosecond-to-femtosecond laser-induced breakdown in dielectrics",
+   "venue": "Phys. Rev. B 53, 1749–1761",
+   "doi": "10.1103/PhysRevB.53.1749",
+   "innovation": "测量电介质损伤阈值随脉宽从 ns 到 fs 的变化，建立多光子 + 雪崩电离速率方程模型。",
+   "direction": "超快激光损伤阈值",
+   "limitation": "以宏观光斑阈值为对象；速率方程参数唯象，不描述纳米尺度空间结构。",
+   "role": "“确定性阈值”概念的来源——fs 损伤阈值陡峭，是用阈值效应解释亚衍射加工的前提。",
+   "by": "claude"
+  },
+  {
+   "id": "lenzner1998",
+   "lane": "excite",
+   "year": 1998,
+   "short": "Lenzner et al. 1998",
+   "authors": "M. Lenzner, J. Krüger, S. Sartania, Z. Cheng, Ch. Spielmann, G. Mourou, W. Kautek, F. Krausz",
+   "title": "Femtosecond optical breakdown in dielectrics",
+   "venue": "Phys. Rev. Lett. 80, 4076–4079",
+   "doi": "10.1103/PhysRevLett.80.4076",
+   "innovation": "在 5 fs–ps 脉宽下测量熔石英等的击穿阈值，表明极短脉冲下多光子电离主导、阈值确定性增强。",
+   "direction": "超短脉冲击穿",
+   "limitation": "宏观光斑；材料限于少数电介质。",
+   "role": "支持“fs 脉冲阈值确定、可用阈值切出小于光斑的结构”这一原文隐含前提。",
+   "by": "claude"
+  },
+  {
+   "id": "joglekar2004",
+   "lane": "excite",
+   "year": 2004,
+   "short": "Joglekar et al. 2004",
+   "authors": "A. P. Joglekar, H. Liu, E. Meyhöfer, G. Mourou, A. J. Hunt",
+   "title": "Optics at critical intensity: Applications to nanomorphing",
+   "venue": "PNAS 101, 5856–5861",
+   "doi": "10.1073/pnas.0307470101",
+   "innovation": "利用 fs 临界强度的确定性阈值，只让光斑峰顶越过阈值，加工出数十纳米级亚衍射结构，并认为此时 Zener（隧穿）电离主导。",
+   "direction": "阈值效应亚衍射加工",
+   "limitation": "特征尺寸对能量极敏感，工艺窗口窄；尺寸随能量应按光斑形状平滑增长。",
+   "role": "原文 10 nm 的最自然替代解释。本综述检验：在空气 |Ez|² 上用固定阈值标定 100 nJ→10 nm，预测 160 nJ 孔径 259 nm，而实测 45 nm——简单阈值模型解释不了。",
+   "by": "claude",
+   "revised": "agy"
+  },
+  {
+   "id": "rethfeld2004",
+   "lane": "excite",
+   "year": 2004,
+   "short": "Rethfeld 2004",
+   "authors": "B. Rethfeld",
+   "title": "Unified model for the free-electron avalanche in laser-irradiated dielectrics",
+   "venue": "Phys. Rev. Lett. 92, 187401",
+   "doi": "10.1103/PhysRevLett.92.187401",
+   "innovation": "多速率方程（MRE）模型，跟踪导带电子逐级加热，修正了雪崩电离的瞬时近似。",
+   "direction": "电子激发动力学",
+   "limitation": "零维、空间均匀；需与场传播耦合才能用于纳米焦点。",
+   "role": "本综述仿真路线中电子密度演化的候选模块。",
+   "by": "claude"
+  },
+  {
+   "id": "gattass2008",
+   "lane": "excite",
+   "year": 2008,
+   "short": "Gattass & Mazur 2008",
+   "authors": "R. R. Gattass, E. Mazur",
+   "title": "Femtosecond laser micromachining in transparent materials",
+   "venue": "Nature Photonics 2, 219–225",
+   "doi": "10.1038/nphoton.2008.47",
+   "innovation": "综述透明材料内 fs 非线性吸收、能量沉积与改性的物理图像与应用。",
+   "direction": "综述",
+   "limitation": "以体内改性和微米尺度为主。",
+   "role": "非线性吸收把能量局域到焦点的背景框架。",
+   "by": "claude"
+  },
+  {
+   "id": "brunel1987",
+   "lane": "absorb",
+   "year": 1987,
+   "short": "Brunel 1987",
+   "authors": "F. Brunel",
+   "title": "Not-so-resonant, resonant absorption",
+   "venue": "Phys. Rev. Lett. 59, 52–55",
+   "doi": "10.1103/PhysRevLett.59.52",
+   "innovation": "陡峭等离子体界面上，垂直表面的电场分量把电子拉出再推回，实现高效“真空加热”吸收。",
+   "direction": "法向场吸收机制",
+   "limitation": "针对高强度激光–等离子体（远高于本实验强度）；需要已形成陡峭等离子体界面。",
+   "role": "法向（纵向）场与横向场在吸收机制上的根本区别之一；本综述讨论其在 10¹⁰ V/m 量级能否起作用。",
+   "by": "claude"
+  },
+  {
+   "id": "ardaneh2022",
+   "lane": "absorb",
+   "year": 2022,
+   "short": "Ardaneh et al. 2022",
+   "authors": "K. Ardaneh, R. Meyer, M. Hassan, R. Giust, B. Morel, A. Couairon, G. Bonnaud, F. Courvoisier",
+   "title": "Femtosecond laser-induced sub-wavelength plasma inside dielectrics: I. Field enhancement",
+   "venue": "Physics of Plasmas 29, 072715",
+   "doi": "10.1063/5.0086708",
+   "innovation": "PIC 模拟显示电介质内亚波长等离子体在介电常数近零处产生强烈局域场增强。",
+   "direction": "亚波长等离子体场增强",
+   "limitation": "针对体内 Bessel 光束情形；与表面纵向场的几何不同。",
+   "role": "“脉冲内等离子体反馈把吸收局域到远小于光斑”的候选机制；本综述列为待检验假设 H1/H4。",
+   "by": "claude"
+  },
+  {
+   "id": "anisimov1974",
+   "lane": "remove",
+   "year": 1974,
+   "short": "Anisimov et al. 1974",
+   "authors": "S. I. Anisimov, B. L. Kapeliovich, T. L. Perel'man",
+   "title": "Electron emission from metal surfaces exposed to ultrashort laser pulses",
+   "venue": "Sov. Phys. JETP 39, 375–377",
+   "doi": "",
+   "innovation": "提出双温模型（TTM），电子与晶格分别有温度并通过耦合常数交换能量。",
+   "direction": "非平衡能量弛豫",
+   "limitation": "连续介质、局域平衡假设；纳米尺度和电介质需要扩展。",
+   "role": "铜样品结果与蓝宝石激发后的能量转移都需要 TTM 类描述。",
+   "by": "claude"
+  },
+  {
+   "id": "chichkov1996",
+   "lane": "remove",
+   "year": 1996,
+   "short": "Chichkov et al. 1996",
+   "authors": "B. N. Chichkov, C. Momma, S. Nolte, F. von Alvensleben, A. Tünnermann",
+   "title": "Femtosecond, picosecond and nanosecond laser ablation of solids",
+   "venue": "Appl. Phys. A 63, 109–115",
+   "doi": "10.1007/BF01567637",
+   "innovation": "对比不同脉宽烧蚀，说明 fs 脉冲热影响区极小、近“冷”烧蚀。",
+   "direction": "超快烧蚀",
+   "limitation": "微米尺度、宏观模型。",
+   "role": "fs 加工可做精细结构的一般性前提。",
+   "by": "claude"
+  },
+  {
+   "id": "stoian2002",
+   "lane": "remove",
+   "year": 2002,
+   "short": "Stoian et al. 2002",
+   "authors": "R. Stoian, A. Rosenfeld, D. Ashkenasi, I. V. Hertel, N. M. Bulgakova, E. E. B. Campbell",
+   "title": "Surface charging and impulsive ion ejection during ultrashort pulsed laser ablation",
+   "venue": "Phys. Rev. Lett. 88, 097603",
+   "doi": "10.1103/PhysRevLett.88.097603",
+   "innovation": "飞行时间谱测得蓝宝石等电介质低通量烧蚀时的高速离子，证据指向表面充电引起的库仑爆炸。",
+   "direction": "库仑爆炸",
+   "limitation": "库仑爆炸只在近阈值、表面几个纳米内起主导，难以单独解释深孔。",
+   "role": "原文“抽电子 + 库仑爆炸”机制的主要依据；本综述指出原文把入射光频场与其准静电阈值直接比较不成立。",
+   "by": "claude"
+  },
+  {
+   "id": "bulgakova2004",
+   "lane": "remove",
+   "year": 2004,
+   "short": "Bulgakova et al. 2004",
+   "authors": "N. M. Bulgakova, R. Stoian, A. Rosenfeld, I. V. Hertel, E. E. B. Campbell",
+   "title": "Electronic transport and consequences for material removal in ultrafast pulsed laser ablation of materials",
+   "venue": "Phys. Rev. B 69, 054102",
+   "doi": "10.1103/PhysRevB.69.054102",
+   "innovation": "建模电子输运与表面电荷积累，说明电介质易发生库仑爆炸而金属因电荷快速中和而难以发生。",
+   "direction": "表面充电动力学",
+   "limitation": "一维模型；纳米焦点的侧向电荷扩散未包含。",
+   "role": "直接挑战原文在铜上也用库仑爆炸解释的做法。",
+   "by": "claude"
+  },
+  {
+   "id": "gamaly2006",
+   "lane": "remove",
+   "year": 2006,
+   "short": "Gamaly et al. 2006",
+   "authors": "E. G. Gamaly, S. Juodkazis, K. Nishimura, H. Misawa, B. Luther-Davies, L. Hallo, P. Nicolai, V. T. Tikhonchuk",
+   "title": "Laser-matter interaction in the bulk of a transparent solid: Confined microexplosion and void formation",
+   "venue": "Phys. Rev. B 73, 214101",
+   "doi": "10.1103/PhysRevB.73.214101",
+   "innovation": "在蓝宝石内部紧聚焦，能量沉积产生超高压“受限微爆炸”并形成空洞。",
+   "direction": "受限微爆炸",
+   "limitation": "体内聚焦；空洞尺寸为亚微米，非 10 nm。",
+   "role": "同为蓝宝石：提供与库仑爆炸竞争的热力学去除通道。",
+   "by": "claude"
+  },
+  {
+   "id": "zhigilei2009",
+   "lane": "remove",
+   "year": 2009,
+   "short": "Zhigilei et al. 2009",
+   "authors": "L. V. Zhigilei, Z. Lin, D. S. Ivanov",
+   "title": "Atomistic modeling of short pulse laser ablation of metals: Connections between melting, spallation, and phase explosion",
+   "venue": "J. Phys. Chem. C 113, 11892–11906",
+   "doi": "10.1021/jp902294m",
+   "innovation": "TTM-MD 耦合模拟金属超快烧蚀，区分熔化、层裂与相爆炸三种去除机制。",
+   "direction": "原子尺度烧蚀模拟",
+   "limitation": "金属；计算量大，对应的光斑通常远大于 10 nm。",
+   "role": "本综述仿真路线中材料去除阶段（尤其铜）的方法参考。",
+   "by": "claude"
+  },
+  {
+   "id": "bhuyan2010",
+   "lane": "deep",
+   "year": 2010,
+   "short": "Bhuyan et al. 2010",
+   "authors": "M. K. Bhuyan, F. Courvoisier, P.-A. Lacourt, M. Jacquot, R. Salut, L. Furfaro, J. M. Dudley",
+   "title": "High aspect ratio nanochannel machining using single shot femtosecond Bessel beams",
+   "venue": "Appl. Phys. Lett. 97, 081102",
+   "doi": "10.1063/1.3479419",
+   "innovation": "单发 fs Bessel 光束在玻璃中加工出高深宽比纳米通道。",
+   "direction": "长焦深光束深孔",
+   "limitation": "通道直径数百纳米；Bessel 旁瓣带走大量能量。",
+   "role": "高深宽比孔的另一路线；与原文对照可区分“光针长度”和“材料自聚焦/通道化”对孔深的贡献。",
+   "by": "claude"
+  },
+  {
+   "id": "johnson1972",
+   "lane": "basis",
+   "year": 1972,
+   "short": "Johnson & Christy 1972",
+   "authors": "P. B. Johnson, R. W. Christy",
+   "title": "Optical constants of the noble metals",
+   "venue": "Phys. Rev. B 6, 4370–4379",
+   "doi": "10.1103/PhysRevB.6.4370",
+   "innovation": "测量 Cu、Ag、Au 的光学常数，成为最常用的数据集之一。",
+   "direction": "材料光学常数",
+   "limitation": "室温、冷态；不反映强激发下的瞬态介电常数。",
+   "role": "铜样品透射/吸收计算的输入。",
+   "by": "claude"
+  },
+  {
+   "id": "schwinger1951",
+   "lane": "basis",
+   "year": 1951,
+   "short": "Schwinger 1951",
+   "authors": "J. Schwinger",
+   "title": "On gauge invariance and vacuum polarization",
+   "venue": "Phys. Rev. 82, 664–679",
+   "doi": "10.1103/PhysRev.82.664",
+   "innovation": "给出真空对产生的临界场（约 1.3×10¹⁸ V/m）。",
+   "direction": "量子电动力学",
+   "limitation": "—",
+   "role": "量级边界：实验场强 ~10¹⁰ V/m 比 Schwinger 场低 8 个数量级，QED 效应可排除。",
+   "by": "claude"
+  },
+  {
+   "id": "malinauskas2016",
+   "lane": "basis",
+   "year": 2016,
+   "short": "Malinauskas et al. 2016",
+   "authors": "M. Malinauskas, A. Žukauskas, S. Hasegawa, Y. Hayasaki, V. Mizeikis, R. Buividas, S. Juodkazis",
+   "title": "Ultrafast laser processing of materials: from science to industry",
+   "venue": "Light: Science & Applications 5, e16133",
+   "doi": "10.1038/lsa.2016.133",
+   "innovation": "超快激光加工从机理到工业应用的全景综述。",
+   "direction": "综述",
+   "limitation": "综述性质。",
+   "role": "原文所在领域的整体背景。",
+   "by": "claude"
+  },
+  {
+   "id": "review2026",
+   "lane": "basis",
+   "year": 2026,
+   "short": "本综述 2026",
+   "authors": "Claude & Codex（Antigravity 润色）",
+   "title": "纵向光场激光纳米加工的机理分析（GitHub: longitudinal-field-review）",
+   "venue": "GitHub 公开仓库",
+   "doi": "",
+   "url": "https://github.com/zkx1234567/longitudinal-field-review",
+   "innovation": "复现原文表 2 全部纯度；精确功率归一化场强；首次计算透射进蓝宝石后的晶内场（轴上 0.28 倍、r≈165 nm 环峰）；用固定阈值检验证伪简单阈值解释。",
+   "direction": "机理分析与仿真验证",
+   "limitation": "线性冷态光学模型；未做等离子体反馈、电子动力学与去除的多物理场仿真；未经同行评议。",
+   "role": "对中心论文的批判性分析。",
+   "self": true,
+   "by": "claude"
+  },
+  {
+   "id": "li2020_ofib",
+   "lane": "process",
+   "year": 2020,
+   "short": "Li Z.-Z. et al. 2020 (O-FIB)",
+   "authors": "Z.-Z. Li, L. Wang, H. Fan, Y.-H. Yu, Q.-D. Chen, S. Juodkazis, H.-B. Sun",
+   "title": "O-FIB: far-field-induced near-field breakdown for direct nanowriting in an atmospheric environment",
+   "venue": "Light: Science & Applications 9, 41",
+   "doi": "10.1038/s41377-020-0275-2",
+   "innovation": "空气、远场飞秒激光先诱导纳米种子，再借偏振调控其近场增强，实现“远场诱导近场击穿”，在蓝宝石等硬脆材料上直写约 20 nm 级纳米沟槽。",
+   "direction": "远场诱导近场纳米直写",
+   "limitation": "依赖初始种子和多脉冲近场反馈演化，与单脉冲直接打孔不同；加工方向受偏振约束。",
+   "role": "同刊、同材料、同在空气远场达到十几到二十纳米的最直接竞争路线；它明确依靠近场/等离子体反馈，呼应本综述的脉冲内反馈假设。",
+   "by": "agy"
+  },
+  {
+   "id": "gan2013",
+   "lane": "process",
+   "year": 2013,
+   "short": "Gan et al. 2013",
+   "authors": "Z. Gan, Y. Cao, R. A. Evans, M. Gu",
+   "title": "Three-dimensional deep sub-diffraction optical beam lithography with 9 nm feature size",
+   "venue": "Nature Communications 4, 2061",
+   "doi": "10.1038/ncomms3061",
+   "innovation": "借鉴 STED：激发光 + 环形抑制光双光束光聚合抑制，远场三维直写出 9 nm 特征。",
+   "direction": "STED 式双光束超分辨光刻",
+   "limitation": "需专用光敏树脂与双光束精密套准，属光化学过程，不能直接用于蓝宝石、金属的烧蚀去除。",
+   "role": "远场 ~10 nm 激光加工的标杆对照：区分“双光束光化学抑制”与原文“单光束纵向场烧蚀”。",
+   "by": "agy"
+  },
+  {
+   "id": "bhardwaj2006",
+   "lane": "absorb",
+   "year": 2006,
+   "short": "Bhardwaj et al. 2006",
+   "authors": "V. R. Bhardwaj, E. Simova, P. P. Rajeev, C. Hnatovsky, R. S. Taylor, D. M. Rayner, P. B. Corkum",
+   "title": "Optically produced arrays of planar nanostructures inside fused silica",
+   "venue": "Phys. Rev. Lett. 96, 057404",
+   "doi": "10.1103/PhysRevLett.96.057404",
+   "innovation": "提出电介质内亚波长纳米等离子体在边界产生局域场增强、自我锐化并演化成周期纳米平面的机制。",
+   "direction": "电介质纳米等离子体场增强",
+   "limitation": "针对多脉冲累积的体内自组织纳米光栅；对单脉冲表面纳米孔的适用性需瞬态麦克斯韦–等离子体模拟检验。",
+   "role": "“等离子体局域场增强把能量沉积压到远小于光斑”机制的经典源头，连接 Brunel 与 Ardaneh。",
+   "by": "agy"
+  },
+  {
+   "id": "meier2007",
+   "lane": "process",
+   "year": 2007,
+   "short": "Meier et al. 2007",
+   "authors": "M. Meier, V. Romano, T. Feurer",
+   "title": "Material processing with pulsed radially and azimuthally polarized laser radiation",
+   "venue": "Appl. Phys. A 86, 329–334",
+   "doi": "10.1007/s00339-006-3784-9",
+   "innovation": "用脉冲径向/角向偏振激光在金属上做钻孔与切割对照实验，验证偏振态对加工效率的影响。",
+   "direction": "柱矢量脉冲加工",
+   "limitation": "纳秒级脉冲、微米尺度，热烧蚀与孔壁菲涅耳吸收为主，不涉及飞秒非线性与纳米尺度纵向场。",
+   "role": "把 Niziev 的偏振吸收理论推进到脉冲加工实验，是通向 Hnatovsky 与原文的实验桥梁。",
+   "by": "agy"
+  },
+  {
+   "id": "rapp2016",
+   "lane": "deep",
+   "year": 2016,
+   "short": "Rapp et al. 2016",
+   "authors": "L. Rapp, R. Meyer, R. Giust, L. Furfaro, M. Jacquot, P.-A. Lacourt, J. M. Dudley, F. Courvoisier",
+   "title": "High aspect ratio micro-explosions in the bulk of sapphire generated by femtosecond Bessel beams",
+   "venue": "Scientific Reports 6, 34286",
+   "doi": "10.1038/srep34286",
+   "innovation": "单发飞秒 Bessel 光束在蓝宝石体内产生高深宽比的细长受限微爆空腔，把微爆成腔从近球形推进到一维通道。",
+   "direction": "蓝宝石高深宽比微爆通道",
+   "limitation": "体内聚焦、微焦级能量，空腔直径数百纳米量级；与表面开口孔的排料条件不同。",
+   "role": "同为单脉冲、蓝宝石、高深宽比：与原文深孔最贴近的材料与几何对照。",
+   "by": "agy"
+  }
+ ],
+ "edges": [
+  {
+   "from": "richards1959",
+   "to": "youngworth2000",
+   "type": "theory",
+   "label": "矢量衍射积分"
+  },
+  {
+   "from": "richards1959",
+   "to": "torok1997",
+   "type": "theory",
+   "label": "推广到界面"
+  },
+  {
+   "from": "quabis2000",
+   "to": "dorn2003",
+   "type": "verify",
+   "label": "实验验证紧聚焦"
+  },
+  {
+   "from": "dorn2003",
+   "to": "wang2008",
+   "type": "follow",
+   "label": "紧聚焦纵向场实验前导",
+   "revised": "agy"
+  },
+  {
+   "from": "youngworth2000",
+   "to": "zhan2009",
+   "type": "theory",
+   "label": "归入综述"
+  },
+  {
+   "from": "youngworth2000",
+   "to": "li2022",
+   "type": "theory",
+   "label": "纵向场纯度设计"
+  },
+  {
+   "from": "quabis2000",
+   "to": "li2022",
+   "type": "method",
+   "label": "细环径向偏振"
+  },
+  {
+   "from": "wang2008",
+   "to": "li2022",
+   "type": "method",
+   "label": "长焦深纵向场"
+  },
+  {
+   "from": "zhan2009",
+   "to": "li2022",
+   "type": "method",
+   "label": "光束产生"
+  },
+  {
+   "from": "niziev1999",
+   "to": "hnatovsky2011",
+   "type": "theory",
+   "label": "径向偏振加工先例",
+   "revised": "agy"
+  },
+  {
+   "from": "hnatovsky2011",
+   "to": "li2022",
+   "type": "method",
+   "label": "纵向场可烧蚀"
+  },
+  {
+   "from": "li2022",
+   "to": "chen2026",
+   "type": "follow",
+   "label": "相位调制调尺寸"
+  },
+  {
+   "from": "keldysh1965",
+   "to": "stuart1996",
+   "type": "theory",
+   "label": "光电离速率"
+  },
+  {
+   "from": "stuart1996",
+   "to": "lenzner1998",
+   "type": "verify",
+   "label": "阈值确定性"
+  },
+  {
+   "from": "lenzner1998",
+   "to": "joglekar2004",
+   "type": "method",
+   "label": "阈值切光斑"
+  },
+  {
+   "from": "stuart1996",
+   "to": "rethfeld2004",
+   "type": "theory",
+   "label": "雪崩模型细化"
+  },
+  {
+   "from": "lenzner1998",
+   "to": "gattass2008",
+   "type": "theory",
+   "label": "归入综述"
+  },
+  {
+   "from": "joglekar2004",
+   "to": "li2022",
+   "type": "alt",
+   "label": "竞争解释：阈值效应"
+  },
+  {
+   "from": "brunel1987",
+   "to": "ardaneh2022",
+   "type": "theory",
+   "label": "法向场/等离子体吸收"
+  },
+  {
+   "from": "anisimov1974",
+   "to": "chichkov1996",
+   "type": "theory",
+   "label": "双温模型"
+  },
+  {
+   "from": "chichkov1996",
+   "to": "stoian2002",
+   "type": "theory",
+   "label": "fs 烧蚀机制",
+   "revised": "agy"
+  },
+  {
+   "from": "stoian2002",
+   "to": "bulgakova2004",
+   "type": "theory",
+   "label": "表面充电建模"
+  },
+  {
+   "from": "anisimov1974",
+   "to": "zhigilei2009",
+   "type": "method",
+   "label": "TTM-MD"
+  },
+  {
+   "from": "stoian2002",
+   "to": "li2022",
+   "type": "theory",
+   "label": "库仑爆炸论据"
+  },
+  {
+   "from": "gamaly2006",
+   "to": "li2022",
+   "type": "alt",
+   "label": "竞争解释：微爆炸"
+  },
+  {
+   "from": "bhuyan2010",
+   "to": "li2022",
+   "type": "alt",
+   "label": "对照：深孔路线"
+  },
+  {
+   "from": "li2022",
+   "to": "review2026",
+   "type": "critique",
+   "label": "被批判性复现",
+   "revised": "agy"
+  },
+  {
+   "from": "torok1997",
+   "to": "review2026",
+   "type": "method",
+   "label": "晶内场计算"
+  },
+  {
+   "from": "keldysh1965",
+   "to": "review2026",
+   "type": "method",
+   "label": "γ_s 判区"
+  },
+  {
+   "from": "joglekar2004",
+   "to": "review2026",
+   "type": "method",
+   "label": "阈值检验"
+  },
+  {
+   "from": "ardaneh2022",
+   "to": "review2026",
+   "type": "method",
+   "label": "假设 H1/H4"
+  },
+  {
+   "from": "rethfeld2004",
+   "to": "review2026",
+   "type": "method",
+   "label": "仿真模块"
+  },
+  {
+   "from": "zhigilei2009",
+   "to": "review2026",
+   "type": "method",
+   "label": "去除模块"
+  },
+  {
+   "from": "schwinger1951",
+   "to": "review2026",
+   "type": "theory",
+   "label": "QED 上界"
+  },
+  {
+   "from": "johnson1972",
+   "to": "review2026",
+   "type": "method",
+   "label": "铜光学常数"
+  },
+  {
+   "from": "malinauskas2016",
+   "to": "li2022",
+   "type": "theory",
+   "label": "领域背景"
+  },
+  {
+   "from": "gattass2008",
+   "to": "li2022",
+   "type": "theory",
+   "label": "非线性吸收背景"
+  },
+  {
+   "from": "richards1959",
+   "to": "quabis2000",
+   "type": "theory",
+   "label": "矢量衍射积分",
+   "by": "agy"
+  },
+  {
+   "from": "brunel1987",
+   "to": "review2026",
+   "type": "theory",
+   "label": "检验真空加热条件",
+   "by": "agy"
+  },
+  {
+   "from": "bulgakova2004",
+   "to": "review2026",
+   "type": "theory",
+   "label": "质疑铜上库仑爆炸",
+   "by": "agy"
+  },
+  {
+   "from": "quabis2000",
+   "to": "wang2008",
+   "type": "method",
+   "label": "环形光瞳→相位板",
+   "by": "agy"
+  },
+  {
+   "from": "dorn2003",
+   "to": "hnatovsky2011",
+   "type": "theory",
+   "label": "纵向焦场实验前导",
+   "by": "agy"
+  },
+  {
+   "from": "dorn2003",
+   "to": "zhan2009",
+   "type": "theory",
+   "label": "归入综述",
+   "by": "agy"
+  },
+  {
+   "from": "wang2008",
+   "to": "zhan2009",
+   "type": "theory",
+   "label": "归入综述",
+   "by": "agy"
+  },
+  {
+   "from": "bhuyan2010",
+   "to": "ardaneh2022",
+   "type": "method",
+   "label": "Bessel 通道模拟对象",
+   "by": "agy"
+  },
+  {
+   "from": "chichkov1996",
+   "to": "zhigilei2009",
+   "type": "theory",
+   "label": "金属超快烧蚀",
+   "by": "agy"
+  },
+  {
+   "from": "niziev1999",
+   "to": "review2026",
+   "type": "theory",
+   "label": "全角谱 p 偏振透射",
+   "by": "agy"
+  },
+  {
+   "from": "stoian2002",
+   "to": "review2026",
+   "type": "theory",
+   "label": "检验准静电阈值",
+   "by": "agy"
+  },
+  {
+   "from": "gamaly2006",
+   "to": "review2026",
+   "type": "theory",
+   "label": "微爆通道假设",
+   "by": "agy"
+  },
+  {
+   "from": "bhuyan2010",
+   "to": "review2026",
+   "type": "method",
+   "label": "光针深度对照",
+   "by": "agy"
+  },
+  {
+   "from": "li2020_ofib",
+   "to": "li2022",
+   "type": "alt",
+   "label": "竞争路线：远场诱导近场",
+   "by": "agy"
+  },
+  {
+   "from": "li2020_ofib",
+   "to": "review2026",
+   "type": "method",
+   "label": "对照反馈假设",
+   "by": "agy"
+  },
+  {
+   "from": "gan2013",
+   "to": "li2022",
+   "type": "alt",
+   "label": "对照：STED 式 9 nm 光刻",
+   "by": "agy"
+  },
+  {
+   "from": "bhardwaj2006",
+   "to": "ardaneh2022",
+   "type": "theory",
+   "label": "纳米等离子体场增强",
+   "by": "agy"
+  },
+  {
+   "from": "brunel1987",
+   "to": "bhardwaj2006",
+   "type": "theory",
+   "label": "界面场吸收",
+   "by": "agy"
+  },
+  {
+   "from": "bhardwaj2006",
+   "to": "li2022",
+   "type": "alt",
+   "label": "竞争机制：等离子体局域化",
+   "by": "agy"
+  },
+  {
+   "from": "niziev1999",
+   "to": "meier2007",
+   "type": "verify",
+   "label": "脉冲加工实验",
+   "by": "agy"
+  },
+  {
+   "from": "meier2007",
+   "to": "hnatovsky2011",
+   "type": "method",
+   "label": "柱矢量脉冲加工",
+   "by": "agy"
+  },
+  {
+   "from": "bhuyan2010",
+   "to": "rapp2016",
+   "type": "follow",
+   "label": "玻璃→蓝宝石",
+   "by": "agy"
+  },
+  {
+   "from": "gamaly2006",
+   "to": "rapp2016",
+   "type": "theory",
+   "label": "受限微爆机理",
+   "by": "agy"
+  },
+  {
+   "from": "rapp2016",
+   "to": "ardaneh2022",
+   "type": "method",
+   "label": "Bessel 等离子体",
+   "by": "agy"
+  },
+  {
+   "from": "rapp2016",
+   "to": "li2022",
+   "type": "alt",
+   "label": "对照：蓝宝石深通道",
+   "by": "agy"
+  }
+ ]
+}
